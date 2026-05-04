@@ -162,7 +162,7 @@ export const CARDS: CardDef[] = [
 
 // Eventos aleatórios — estado é mutado in-place; retorna mensagem.
 import type { GameState } from "./types";
-import { fmt } from "./engine";
+const _fmt = (n: number) => "R$ " + Math.floor(n).toLocaleString("pt-BR");
 
 export interface EventDef { id: string; name: string; prob: number; effect: (s: GameState) => string; negative?: boolean; }
 export const EVENTS: EventDef[] = [
