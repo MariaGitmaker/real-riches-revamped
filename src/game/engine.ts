@@ -1,6 +1,6 @@
 // Engine: regras puras e mutações de estado.
 import {
-  ACHIEVEMENTS, BUSINESSES, CARDS, COURSES, EVENTS, INVEST_TYPES,
+  ACHIEVEMENTS, BUSINESSES, CARDS, COURSES, EVENTS, GOODS, INVEST_TYPES,
   JOBS, LEVELS, PROPERTIES,
 } from "./data";
 import type { CardAccount, GameState, MarketHistory } from "./types";
@@ -110,18 +110,12 @@ export function getNetWorth(s: GameState): number {
     if (bd) w += bd.cost * b.level;
   });
   s.goods.forEach((gid) => {
-    // bens pegam 60% do custo de revenda
-    const cost = require_good_cost(gid);
-    if (cost) w += Math.floor(cost * 0.6);
+    const item = GOODS.find((g) => g.id === gid);
+    if (item) w += Math.floor(item.cost * 0.6);
   });
   s.loans.forEach((l) => (w -= l.remaining));
   s.cards.forEach((c) => (w -= c.balance));
   return Math.floor(w);
-}
-function require_good_cost(id: string): number | null {
-  // evita ciclo; precisamos só do custo
-  const item = (require("./data").GOODS as { id: string; cost: number }[]).find((g) => g.id === id);
-  return item?.cost ?? null;
 }
 export function getMonthlyIncome(s: GameState): number {
   let inc = 0;
