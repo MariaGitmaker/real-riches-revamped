@@ -1,0 +1,120 @@
+// Tipos do jogo Riqueza Real
+export type LogType = "info" | "success" | "warning" | "error" | "money";
+
+export interface EventLog {
+  type: LogType;
+  text: string;
+  day: number;
+  month: number;
+}
+
+export interface AvatarParts {
+  gender: "male" | "female";
+  skin: number;        // 0-4
+  hair: number;        // 0-5 (penteado)
+  hairColor: number;   // 0-4
+  outfit: string;      // id de bem equipado ou 'default'
+  watch: string;       // id ou 'none'
+  accessory: string;   // id ou 'none'
+}
+
+export interface CardAccount {
+  id: string;          // uuid local
+  type: "basico" | "standard" | "gold" | "platinum" | "black";
+  limit: number;       // limite total (Infinity para Black)
+  balance: number;     // dívida atual no cartão
+  monthsOnTime: number;     // meses consecutivos em dia
+  monthsLate: number;       // meses consecutivos atrasados
+  totalDefaults: number;    // inadimplências acumuladas
+  blocked: boolean;
+  openedDay: number;
+}
+
+export interface OwnedProperty {
+  id: string;          // catálogo
+  ownedSince: number;  // s.day cumulativo
+}
+
+export interface OwnedBusiness {
+  id: string;
+  level: number;
+  employees: number;
+  marketing: number;
+  revenue: number;
+  expenses: number;
+}
+
+export interface Loan {
+  amount: number;
+  total: number;
+  remaining: number;
+  monthlyPayment: number;
+  monthsLeft: number;
+  interestRate: number;
+}
+
+export interface GameState {
+  // Identidade
+  playerName: string;
+  avatar: AvatarParts;
+
+  // Recursos
+  money: number;
+  health: number;
+  energy: number;
+  happiness: number;
+  knowledge: number;
+  reputation: number;
+  stress: number;
+
+  // Progresso
+  exp: number;
+  totalExp: number;
+  level: number;
+  job: string | null;
+  education: string[];
+  completedCourses: string[];
+  activeCourse: string | null;
+  courseProgress: number;
+  courseDaysLeft: number;
+
+  // Patrimônio
+  businesses: OwnedBusiness[];
+  investments: Record<string, number>;
+  properties: OwnedProperty[];
+  goods: string[];          // ids comprados
+  equipped: { outfit?: string; watch?: string; accessory?: string };
+  loans: Loan[];
+
+  // Banco — novo
+  cards: CardAccount[];
+  creditScore: number;       // 0-1000
+
+  // Vida
+  livingCost: number;
+  ownsHouse: boolean;
+  rentCost: number;
+
+  // Tempo
+  day: number;
+  month: number;
+  year: number;
+  hoursToday: number;
+  actionsToday: number;
+
+  // Stats
+  totalJobs: number;
+  totalEarned: number;
+  totalSpent: number;
+
+  // Feedback
+  eventLog: EventLog[];
+  achievements: string[];
+  netWorthHistory: { day: number; month: number; year: number; value: number }[];
+
+  // Misc
+  freelancerRep: number;
+  tutorialDone: boolean;
+}
+
+export type MarketHistory = Record<string, number[]>;
