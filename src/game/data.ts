@@ -185,7 +185,7 @@ export const EVENTS: EventDef[] = [
     return "Investimentos variáveis se valorizaram!";
   } },
   { id: "promocao", name: "Promoção Inesperada", prob: 0.015, effect: (s) => {
-    if (s.job) { const j = JOBS.find((x) => x.id === s.job)!; const bonus = j.salary * 2; s.money += bonus; s.happiness = Math.min(100, s.happiness + 15); return `Bônus de ${fmt(bonus)}!`; }
+    if (s.job) { const j = JOBS.find((x) => x.id === s.job)!; const bonus = j.salary * 2; s.money += bonus; s.happiness = Math.min(100, s.happiness + 15); return `Bônus de ${_fmt(bonus)}!`; }
     return "Você não tem emprego atual.";
   } },
   { id: "demissao", name: "Demissão", prob: 0.01, negative: true, effect: (s) => {
@@ -193,17 +193,17 @@ export const EVENTS: EventDef[] = [
     return "Você já está desempregado.";
   } },
   { id: "heranca", name: "Herança", prob: 0.005, effect: (s) => {
-    const val = Math.floor(5000 + Math.random() * 20000); s.money += val; s.happiness = Math.min(100, s.happiness + 20); return `Recebeu ${fmt(val)} de herança!`;
+    const val = Math.floor(5000 + Math.random() * 20000); s.money += val; s.happiness = Math.min(100, s.happiness + 20); return `Recebeu ${_fmt(val)} de herança!`;
   } },
   { id: "golpe", name: "Tentativa de Golpe", prob: 0.015, negative: true, effect: (s) => {
-    if (Math.random() < 0.5) { const loss = Math.min(s.money, Math.floor(500 + Math.random() * 2000)); s.money -= loss; s.stress = Math.min(100, s.stress + 10); return `Caiu no golpe e perdeu ${fmt(loss)}!`; }
+    if (Math.random() < 0.5) { const loss = Math.min(s.money, Math.floor(500 + Math.random() * 2000)); s.money -= loss; s.stress = Math.min(100, s.stress + 10); return `Caiu no golpe e perdeu ${_fmt(loss)}!`; }
     return "Identificou o golpe a tempo. Nada perdido.";
   } },
   { id: "doenca", name: "Problema de Saúde", prob: 0.02, negative: true, effect: (s) => {
-    const cost = Math.floor(200 + Math.random() * 800); s.money -= cost; s.health = Math.max(0, s.health - 20); s.energy = Math.max(0, s.energy - 20); return `Gasto médico: ${fmt(cost)}. Saúde caiu.`;
+    const cost = Math.floor(200 + Math.random() * 800); s.money -= cost; s.health = Math.max(0, s.health - 20); s.energy = Math.max(0, s.energy - 20); return `Gasto médico: ${_fmt(cost)}. Saúde caiu.`;
   } },
   { id: "oportunidade", name: "Oportunidade de Negócio", prob: 0.015, effect: (s) => {
-    const val = Math.floor(1000 + Math.random() * 5000); s.money += val; s.knowledge = Math.min(100, s.knowledge + 3); return `Lucrou ${fmt(val)} com a oportunidade!`;
+    const val = Math.floor(1000 + Math.random() * 5000); s.money += val; s.knowledge = Math.min(100, s.knowledge + 3); return `Lucrou ${_fmt(val)} com a oportunidade!`;
   } },
   { id: "inflacao", name: "Alta da Inflação", prob: 0.025, negative: true, effect: (s) => {
     s.livingCost = Math.floor(s.livingCost * 1.05); s.stress = Math.min(100, s.stress + 5); return "Custo de vida aumentou 5%.";
@@ -212,10 +212,10 @@ export const EVENTS: EventDef[] = [
     s.reputation = Math.min(100, s.reputation + 10); s.happiness = Math.min(100, s.happiness + 15); return "Reputação aumentou com a viralização!";
   } },
   { id: "imprevisto", name: "Gasto Imprevisto", prob: 0.03, negative: true, effect: (s) => {
-    const cost = Math.floor(300 + Math.random() * 1500); s.money -= cost; return `Gasto imprevisto de ${fmt(cost)}.`;
+    const cost = Math.floor(300 + Math.random() * 1500); s.money -= cost; return `Gasto imprevisto de ${_fmt(cost)}.`;
   } },
   { id: "sorte", name: "Dia de Sorte", prob: 0.005, effect: (s) => {
-    const val = Math.floor(50 + Math.random() * 500); s.money += val; s.happiness = Math.min(100, s.happiness + 5); return `Encontrou ${fmt(val)}!`;
+    const val = Math.floor(50 + Math.random() * 500); s.money += val; s.happiness = Math.min(100, s.happiness + 5); return `Encontrou ${_fmt(val)}!`;
   } },
 ];
 
