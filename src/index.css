@@ -2,95 +2,94 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* ============================================================
+   Riqueza Real — Design System (Dark Fintech)
+   All colors HSL.
+   ============================================================ */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Surfaces */
+    --background: 230 35% 5%;
+    --foreground: 220 30% 96%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --surface: 228 32% 9%;
+    --surface-elevated: 228 30% 13%;
+    --surface-high: 228 28% 17%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --card: 228 32% 9%;
+    --card-foreground: 220 30% 96%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --popover: 228 32% 11%;
+    --popover-foreground: 220 30% 96%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Brand */
+    --primary: 188 100% 47%;        /* cyan */
+    --primary-foreground: 230 60% 6%;
+    --primary-glow: 188 100% 60%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --secondary: 228 28% 17%;
+    --secondary-foreground: 220 30% 96%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 158 84% 45%;          /* emerald */
+    --accent-foreground: 230 60% 6%;
+    --accent-glow: 158 84% 55%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --muted: 228 24% 16%;
+    --muted-foreground: 225 18% 65%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --destructive: 348 92% 60%;
+    --destructive-foreground: 220 30% 96%;
 
-    --radius: 0.5rem;
+    --warning: 38 100% 55%;
+    --warning-foreground: 230 60% 6%;
 
-    --sidebar-background: 0 0% 98%;
+    --gold: 45 100% 55%;
+    --purple: 268 90% 65%;
+    --orange: 18 100% 60%;
 
-    --sidebar-foreground: 240 5.3% 26.1%;
+    --border: 228 22% 20%;
+    --input: 228 22% 18%;
+    --ring: 188 100% 47%;
 
-    --sidebar-primary: 240 5.9% 10%;
+    --radius: 0.875rem;
 
-    --sidebar-primary-foreground: 0 0% 98%;
+    /* Gradients */
+    --grad-primary: linear-gradient(135deg, hsl(188 100% 47%), hsl(158 84% 45%));
+    --grad-money: linear-gradient(135deg, hsl(158 84% 45%), hsl(188 100% 47%));
+    --grad-card: linear-gradient(135deg, hsl(228 32% 11%), hsl(228 28% 15%));
+    --grad-hero: radial-gradient(ellipse at 20% 0%, hsl(188 80% 20% / 0.5), transparent 60%),
+                  radial-gradient(ellipse at 80% 100%, hsl(158 80% 18% / 0.4), transparent 60%),
+                  linear-gradient(180deg, hsl(230 35% 5%), hsl(228 32% 8%));
+    --grad-gold: linear-gradient(135deg, hsl(45 100% 55%), hsl(38 100% 50%));
+    --grad-platinum: linear-gradient(135deg, hsl(220 15% 80%), hsl(220 15% 60%));
+    --grad-black: linear-gradient(135deg, hsl(228 20% 12%), hsl(228 15% 6%));
+    --grad-danger: linear-gradient(135deg, hsl(348 92% 60%), hsl(20 92% 55%));
 
-    --sidebar-accent: 240 4.8% 95.9%;
+    /* Shadows */
+    --shadow-glow: 0 0 32px hsl(188 100% 47% / 0.25);
+    --shadow-glow-accent: 0 0 32px hsl(158 84% 45% / 0.25);
+    --shadow-card: 0 8px 30px hsl(230 60% 2% / 0.4);
+    --shadow-elevated: 0 20px 50px -10px hsl(230 60% 2% / 0.6);
 
-    --sidebar-accent-foreground: 240 5.9% 10%;
+    /* Sidebar (shadcn) */
+    --sidebar-background: 228 35% 7%;
+    --sidebar-foreground: 220 25% 75%;
+    --sidebar-primary: 188 100% 47%;
+    --sidebar-primary-foreground: 230 60% 6%;
+    --sidebar-accent: 228 28% 13%;
+    --sidebar-accent-foreground: 220 30% 96%;
+    --sidebar-border: 228 22% 14%;
+    --sidebar-ring: 188 100% 47%;
 
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Transitions */
+    --tx-base: cubic-bezier(0.4, 0, 0.2, 1);
+    --tx-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+  /* Force dark by default — game is dark-only */
+  html {
+    color-scheme: dark;
   }
 }
 
@@ -98,8 +97,95 @@ All colors MUST be HSL.
   * {
     @apply border-border;
   }
-
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+    background: var(--grad-hero);
+    background-attachment: fixed;
   }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: hsl(var(--background)); }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--surface-high));
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(var(--primary) / 0.5); }
+}
+
+@layer components {
+  .glass {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--surface) / 0.85),
+      hsl(var(--surface-elevated) / 0.7)
+    );
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.6);
+  }
+
+  .glow-primary { box-shadow: var(--shadow-glow); }
+  .glow-accent  { box-shadow: var(--shadow-glow-accent); }
+
+  .text-gradient-primary {
+    background: var(--grad-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-gold {
+    background: var(--grad-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .surface-card {
+    background: var(--grad-card);
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+  }
+
+  .hover-glow {
+    transition: all 0.25s var(--tx-base);
+  }
+  .hover-glow:hover {
+    border-color: hsl(var(--primary) / 0.5);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+  }
+
+  .number-mono {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+}
+
+@layer utilities {
+  .animate-fade-in   { animation: fade-in 0.35s var(--tx-base); }
+  .animate-scale-in  { animation: scale-in 0.25s var(--tx-spring); }
+  .animate-slide-up  { animation: slide-up 0.4s var(--tx-base); }
+  .animate-float     { animation: float 6s ease-in-out infinite; }
+  .animate-pulse-glow{ animation: pulse-glow 2.5s ease-in-out infinite; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-10px); }
+}
+@keyframes pulse-glow {
+  0%,100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.25); }
+  50%     { box-shadow: 0 0 36px hsl(var(--primary) / 0.55); }
 }
