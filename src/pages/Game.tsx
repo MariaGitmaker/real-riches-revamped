@@ -18,12 +18,15 @@ import { Life } from "@/components/game/screens/Life";
 import { Achievements } from "@/components/game/screens/Achievements";
 import { Settings as SettingsScreen } from "@/components/game/screens/Settings";
 import { Tutorial } from "@/components/game/Tutorial";
+import { Hub } from "@/components/game/screens/Hub";
+import { MoneyParticles } from "@/components/game/premium/MoneyParticles";
 import { getLevelData } from "@/game/engine";
 
-type Screen = "dashboard" | "career" | "education" | "bank" | "investments" | "properties" | "shop" | "life" | "profile" | "achievements" | "settings";
+type Screen = "hub" | "dashboard" | "career" | "education" | "bank" | "investments" | "properties" | "shop" | "life" | "profile" | "achievements" | "settings";
 
 const NAV: { id: Screen; label: string; icon: typeof Home }[] = [
-  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { id: "hub", label: "Comando", icon: Sparkles },
+  { id: "dashboard", label: "Resumo", icon: LayoutDashboard },
   { id: "career", label: "Carreira", icon: Briefcase },
   { id: "education", label: "Estudos", icon: GraduationCap },
   { id: "bank", label: "Banco", icon: CreditCard },
