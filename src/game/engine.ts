@@ -226,6 +226,7 @@ export function processDay(s: GameState, mh: MarketHistory, r: ProcessResult) {
     }
   }
 
+  tickCycle(s);
   updateMarket(s, mh);
   if (Math.random() < 0.08) triggerEvent(s, r);
   s.day++;
