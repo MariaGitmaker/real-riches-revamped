@@ -3,7 +3,8 @@ import { getLevelData } from "@/game/engine";
 import { Card } from "@/components/ui/card";
 import { Avatar } from "@/components/game/Avatar";
 import { Progress } from "@/components/ui/progress";
-import { Activity, Battery, Brain, Heart, Smile, Sparkles, TrendingUp, Wallet } from "lucide-react";
+import { NetWorthChart } from "@/components/game/NetWorthChart";
+import { Activity, Battery, Brain, Heart, LineChart, Smile, Sparkles, TrendingUp, Wallet } from "lucide-react";
 
 export function Dashboard({ onNavigate }: { onNavigate: (s: string) => void }) {
   const s = useGame((x) => x.state)!;
@@ -57,6 +58,11 @@ export function Dashboard({ onNavigate }: { onNavigate: (s: string) => void }) {
           <Stat label="Cartões ativos" value={`${s.cards.filter((c) => !c.blocked).length}`} />
           <Stat label="Negócios" value={`${s.businesses.length}`} />
         </div>
+      </Card>
+
+      <Card className="surface-card p-5 lg:col-span-3">
+        <h3 className="font-semibold mb-3 flex items-center gap-2"><LineChart className="size-4 text-accent" /> Evolução do patrimônio</h3>
+        <NetWorthChart />
       </Card>
 
       <Card className="surface-card p-5 lg:col-span-3">
