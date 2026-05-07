@@ -127,6 +127,10 @@ export interface GameState {
   totalClicks?: number;
   idleAccumulated?: number;     // renda passiva acumulada não coletada
   lastIdleTickAt?: number;      // timestamp ms do último tick idle
+
+  // Economia / Rodada 2
+  economyCycle?: "normal" | "boom" | "euforia" | "recessao" | "panico" | "inflacao";
+  economyPhaseDay?: number;     // dia em que a fase começou
 }
 
 export type MarketHistory = Record<string, number[]>;
