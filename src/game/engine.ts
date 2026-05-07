@@ -4,6 +4,7 @@ import {
   JOBS, LEVELS, PROPERTIES,
 } from "./data";
 import type { CardAccount, GameState, MarketHistory } from "./types";
+import { tickCycle, cycleVariableBias, cycleVolMult, cycleBusinessMult } from "./systems/cycle";
 
 // =============== UTIL ===============
 export const fmt = (n: number) => {
