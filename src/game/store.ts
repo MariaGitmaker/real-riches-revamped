@@ -56,6 +56,7 @@ interface StoreState {
   // business
   buyBusiness: (id: string) => void;
   upgradeBusiness: (idx: number) => void;
+  bizAction: (idx: number, action: "marketing" | "hire" | "fire" | "expand" | "innovate") => void;
 
   // properties / goods / life
   buyProperty: (id: string) => void;
