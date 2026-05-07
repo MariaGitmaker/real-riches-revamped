@@ -78,6 +78,7 @@ export default function Game() {
         <div className="flex-1 flex flex-col">
           <TopHud onAdvance={advanceDays} />
           <main className="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto animate-fade-in">
+            {screen === "hub" && <Hub onNavigate={(s) => setScreen(s as Screen)} />}
             {screen === "dashboard" && <Dashboard onNavigate={(s) => setScreen(s as Screen)} />}
             {screen === "career" && <Career />}
             {screen === "education" && <Education />}
@@ -92,6 +93,7 @@ export default function Game() {
           </main>
         </div>
         <Tutorial />
+        <MoneyParticles />
       </div>
     </SidebarProvider>
   );
