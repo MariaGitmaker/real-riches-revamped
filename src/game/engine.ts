@@ -5,6 +5,7 @@ import {
 } from "./data";
 import type { CardAccount, GameState, MarketHistory } from "./types";
 import { tickCycle, cycleVariableBias, cycleVolMult, cycleBusinessMult } from "./systems/cycle";
+import { maybeTriggerGlobalEvent, tickGlobalEvent } from "./systems/globalEvents";
 
 // =============== UTIL ===============
 export const fmt = (n: number) => {
