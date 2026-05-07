@@ -20,6 +20,7 @@ import { Settings as SettingsScreen } from "@/components/game/screens/Settings";
 import { Tutorial } from "@/components/game/Tutorial";
 import { Hub } from "@/components/game/screens/Hub";
 import { MoneyParticles } from "@/components/game/premium/MoneyParticles";
+import { CycleBadge } from "@/components/game/premium/CycleBadge";
 import { getLevelData } from "@/game/engine";
 
 type Screen = "hub" | "dashboard" | "career" | "education" | "bank" | "investments" | "properties" | "shop" | "life" | "profile" | "achievements" | "settings";
