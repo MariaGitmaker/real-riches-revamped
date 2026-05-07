@@ -360,13 +360,15 @@ export function processMonth(s: GameState, r: ProcessResult) {
 }
 
 export function updateMarket(s: GameState, mh: MarketHistory) {
+  const bias = cycleVariableBias(s.economyCycle as any);
+  const volMult = cycleVolMult(s.economyCycle as any);
   INVEST_TYPES.forEach((it) => {
     let h = mh[it.id];
     if (!h) { h = mh[it.id] = [100]; }
     const last = h[h.length - 1];
     if (it.type === "variable") {
-      const drift = it.ret / 30;
-      const change = drift + it.vol * (Math.random() + Math.random() + Math.random() - 1.5) * 1.2;
+      const drift = it.ret / 30 + bias;
+      const change = drift + it.vol * volMult * (Math.random() + Math.random() + Math.random() - 1.5) * 1.2;
       const newPrice = Math.max(1, last * (1 + change));
       h.push(newPrice);
       if (h.length > 90) h.shift();
