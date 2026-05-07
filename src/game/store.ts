@@ -253,7 +253,64 @@ export const useGame = create<StoreState>((set, get) => ({
     if (s.money < cost) return { toasts: [{ msg: "Dinheiro insuficiente para upgrade.", type: "error" }] };
     s.money -= cost; s.totalSpent += cost;
     b.level++; b.revenue = Math.floor(b.revenue * 1.4); b.expenses = Math.floor(b.expenses * 1.2);
+    if (b.level % 2 === 0 && (b.tier ?? 1) < 5) b.tier = ((b.tier ?? 1) + 1) as any;
     return { toasts: [{ msg: `${def.name} → nível ${b.level}!`, type: "success" }] };
+  }),
+
+  bizAction: (idx, action) => get().mutate((s) => {
+    const b = s.businesses[idx]; if (!b) return;
+    const def = BUSINESSES.find((x) => x.id === b.id)!;
+    if (b.efficiency === undefined) b.efficiency = 70;
+    if (b.satisfaction === undefined) b.satisfaction = 70;
+    if (b.tier === undefined) b.tier = 1;
+    switch (action) {
+      case "marketing": {
+        const cost = Math.floor(def.cost * 0.05 * b.level);
+        if (s.money < cost) return { toasts: [{ msg: "Dinheiro insuficiente.", type: "error" }] };
+        s.money -= cost; s.totalSpent += cost;
+        b.marketing++;
+        b.revenue = Math.floor(b.revenue * 1.06);
+        b.satisfaction = Math.min(100, b.satisfaction + 4);
+        return { toasts: [{ msg: `Campanha de marketing iniciada (${fmt(cost)})`, type: "success" }] };
+      }
+      case "hire": {
+        const cost = 1500;
+        if (s.money < cost) return { toasts: [{ msg: "Dinheiro insuficiente.", type: "error" }] };
+        s.money -= cost; s.totalSpent += cost;
+        b.employees++;
+        b.efficiency = Math.min(100, b.efficiency + 6);
+        b.satisfaction = Math.min(100, b.satisfaction + 2);
+        return { toasts: [{ msg: "Novo funcionário contratado", type: "success" }] };
+      }
+      case "fire": {
+        if (b.employees <= 1) return { toasts: [{ msg: "Equipe mínima atingida.", type: "warning" }] };
+        b.employees--;
+        b.efficiency = Math.max(20, b.efficiency - 5);
+        b.satisfaction = Math.max(10, b.satisfaction - 8);
+        return { toasts: [{ msg: "Funcionário desligado", type: "warning" }] };
+      }
+      case "expand": {
+        const cost = Math.floor(def.cost * 0.8);
+        if (s.money < cost) return { toasts: [{ msg: "Capital insuficiente para expandir.", type: "error" }] };
+        if ((b.tier ?? 1) >= 5) return { toasts: [{ msg: "Tier máximo atingido.", type: "warning" }] };
+        s.money -= cost; s.totalSpent += cost;
+        b.tier = ((b.tier ?? 1) + 1) as any;
+        b.revenue = Math.floor(b.revenue * 1.6);
+        b.expenses = Math.floor(b.expenses * 1.3);
+        b.employees += 5;
+        const tierNames = ["Loja", "Rede", "Franquia", "Multinacional", "Conglomerado"];
+        return { toasts: [{ msg: `${def.name} agora é uma ${tierNames[(b.tier as number) - 1]}!`, type: "success" }] };
+      }
+      case "innovate": {
+        const cost = Math.floor(def.cost * 0.15 * b.level);
+        if (s.money < cost) return { toasts: [{ msg: "Dinheiro insuficiente.", type: "error" }] };
+        if (s.knowledge < 25) return { toasts: [{ msg: "Conhecimento insuficiente para inovar.", type: "warning" }] };
+        s.money -= cost; s.totalSpent += cost;
+        b.efficiency = Math.min(100, b.efficiency + 12);
+        b.revenue = Math.floor(b.revenue * 1.08);
+        return { toasts: [{ msg: `Inovação aplicada em ${def.name}!`, type: "success" }] };
+      }
+    }
   }),
 
   buyProperty: (id) => get().mutate((s) => {
