@@ -42,7 +42,7 @@ const NAV: { id: Screen; label: string; icon: typeof Home }[] = [
 export default function Game() {
   const nav = useNavigate();
   const { state, setUser, loadCloud, advanceDays } = useGame();
-  const [screen, setScreen] = useState<Screen>("dashboard");
+  const [screen, setScreen] = useState<Screen>("hub");
   const [bootChecked, setBootChecked] = useState(false);
 
   useEffect(() => {
