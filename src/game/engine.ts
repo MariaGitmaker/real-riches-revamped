@@ -5,6 +5,7 @@ import {
 } from "./data";
 import type { CardAccount, GameState, MarketHistory } from "./types";
 import { tickCycle, cycleVariableBias, cycleVolMult, cycleBusinessMult } from "./systems/cycle";
+import { maybeTriggerGlobalEvent, tickGlobalEvent } from "./systems/globalEvents";
 
 // =============== UTIL ===============
 export const fmt = (n: number) => {
@@ -227,6 +228,9 @@ export function processDay(s: GameState, mh: MarketHistory, r: ProcessResult) {
   }
 
   tickCycle(s);
+  tickGlobalEvent(s, mh);
+  const gEv = maybeTriggerGlobalEvent(s, mh);
+  if (gEv) r.toasts.push({ msg: gEv, type: "warning" });
   updateMarket(s, mh);
   if (Math.random() < 0.08) triggerEvent(s, r);
   s.day++;

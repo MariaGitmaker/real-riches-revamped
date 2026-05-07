@@ -136,6 +136,29 @@ export interface GameState {
   // Economia / Rodada 2
   economyCycle?: "normal" | "boom" | "euforia" | "recessao" | "panico" | "inflacao";
   economyPhaseDay?: number;     // dia em que a fase começou
+
+  // Comportamento (Rodada 3) — IA comportamental
+  behavior?: {
+    impulsivity: number;   // 0-100
+    greed: number;         // 0-100
+    discipline: number;    // 0-100
+    fearMissingOut: number;// 0-100
+    riskAppetite: number;  // 0-100
+  };
+  // contadores brutos para alimentar a IA
+  bxImpulseBuys?: number;       // compras impulsivas via tentação
+  bxRejectedTemptations?: number;
+  bxCasinoSpent?: number;
+  bxCasinoWon?: number;
+  bxDayTrades?: number;
+  bxScamsHit?: number;
+
+  // Eventos globais ativos (Rodada 3)
+  activeGlobalEvent?: { id: string; name: string; effect: string; daysLeft: number; tag: "boom" | "crash" | "tech" | "war" | "scandal" | "bubble" } | null;
+  globalEventLog?: { id: string; name: string; day: number; month: number; year: number }[];
+
+  // Última tentação mostrada (cooldown)
+  lastTemptationAt?: number;    // timestamp ms
 }
 
 export type MarketHistory = Record<string, number[]>;
