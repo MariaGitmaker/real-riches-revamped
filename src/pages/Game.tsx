@@ -18,12 +18,15 @@ import { Life } from "@/components/game/screens/Life";
 import { Achievements } from "@/components/game/screens/Achievements";
 import { Settings as SettingsScreen } from "@/components/game/screens/Settings";
 import { Tutorial } from "@/components/game/Tutorial";
+import { Hub } from "@/components/game/screens/Hub";
+import { MoneyParticles } from "@/components/game/premium/MoneyParticles";
 import { getLevelData } from "@/game/engine";
 
-type Screen = "dashboard" | "career" | "education" | "bank" | "investments" | "properties" | "shop" | "life" | "profile" | "achievements" | "settings";
+type Screen = "hub" | "dashboard" | "career" | "education" | "bank" | "investments" | "properties" | "shop" | "life" | "profile" | "achievements" | "settings";
 
 const NAV: { id: Screen; label: string; icon: typeof Home }[] = [
-  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { id: "hub", label: "Comando", icon: Sparkles },
+  { id: "dashboard", label: "Resumo", icon: LayoutDashboard },
   { id: "career", label: "Carreira", icon: Briefcase },
   { id: "education", label: "Estudos", icon: GraduationCap },
   { id: "bank", label: "Banco", icon: CreditCard },
@@ -39,7 +42,7 @@ const NAV: { id: Screen; label: string; icon: typeof Home }[] = [
 export default function Game() {
   const nav = useNavigate();
   const { state, setUser, loadCloud, advanceDays } = useGame();
-  const [screen, setScreen] = useState<Screen>("dashboard");
+  const [screen, setScreen] = useState<Screen>("hub");
   const [bootChecked, setBootChecked] = useState(false);
 
   useEffect(() => {
@@ -75,6 +78,7 @@ export default function Game() {
         <div className="flex-1 flex flex-col">
           <TopHud onAdvance={advanceDays} />
           <main className="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto animate-fade-in">
+            {screen === "hub" && <Hub onNavigate={(s) => setScreen(s as Screen)} />}
             {screen === "dashboard" && <Dashboard onNavigate={(s) => setScreen(s as Screen)} />}
             {screen === "career" && <Career />}
             {screen === "education" && <Education />}
@@ -89,6 +93,7 @@ export default function Game() {
           </main>
         </div>
         <Tutorial />
+        <MoneyParticles />
       </div>
     </SidebarProvider>
   );

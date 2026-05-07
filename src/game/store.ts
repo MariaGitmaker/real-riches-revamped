@@ -116,7 +116,10 @@ export const useGame = create<StoreState>((set, get) => ({
       .maybeSingle();
     set({ loading: false });
     if (error || !data) return false;
-    set({ state: data.state as unknown as GameState, market: (data.market as unknown as MarketHistory) ?? {} });
+    // Merge defaults para retrocompat com saves antigos
+    const defaults = createState("", (data.state as any).avatar);
+    const merged = { ...defaults, ...(data.state as unknown as GameState) } as GameState;
+    set({ state: merged, market: (data.market as unknown as MarketHistory) ?? {} });
     return true;
   },
 

@@ -71,6 +71,16 @@ export function createState(playerName: string, avatar: GameState["avatar"]): Ga
     netWorthHistory: [],
     freelancerRep: 0,
     tutorialDone: false,
+    comboCount: 0,
+    comboMultiplier: 1,
+    lastWorkClickAt: 0,
+    streakDays: 0,
+    lastStreakDay: 0,
+    boostUntil: 0,
+    boostMultiplier: 1,
+    totalClicks: 0,
+    idleAccumulated: 0,
+    lastIdleTickAt: 0,
   };
 }
 
