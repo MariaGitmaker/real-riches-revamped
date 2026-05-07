@@ -5,7 +5,7 @@ import { useGame, fmt, getMonthlyExpenses, getMonthlyIncome, getNetWorth } from 
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import { Avatar } from "@/components/game/Avatar";
 import { Button } from "@/components/ui/button";
-import { Award, Briefcase, Building2, CreditCard, GraduationCap, Home, LayoutDashboard, LogOut, PieChart, Settings, ShoppingBag, Sparkles, User, Utensils, Zap } from "lucide-react";
+import { Award, Briefcase, Building2, CreditCard, Gem, GraduationCap, Home, LayoutDashboard, LogOut, PieChart, Settings, ShoppingBag, Sparkles, Trophy, User, Utensils, Zap } from "lucide-react";
 import { Dashboard } from "@/components/game/screens/Dashboard";
 import { Bank } from "@/components/game/screens/Bank";
 import { Career } from "@/components/game/screens/Career";
@@ -19,6 +19,8 @@ import { Achievements } from "@/components/game/screens/Achievements";
 import { Settings as SettingsScreen } from "@/components/game/screens/Settings";
 import { Tutorial } from "@/components/game/Tutorial";
 import { Hub } from "@/components/game/screens/Hub";
+import { Social } from "@/components/game/screens/Social";
+import { LuxuryShowroom } from "@/components/game/screens/Luxury";
 import { MoneyParticles } from "@/components/game/premium/MoneyParticles";
 import { CycleBadge } from "@/components/game/premium/CycleBadge";
 import { TemptationPopup } from "@/components/game/premium/TemptationPopup";
