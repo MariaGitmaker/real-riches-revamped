@@ -21,6 +21,7 @@ import { Tutorial } from "@/components/game/Tutorial";
 import { Hub } from "@/components/game/screens/Hub";
 import { MoneyParticles } from "@/components/game/premium/MoneyParticles";
 import { CycleBadge } from "@/components/game/premium/CycleBadge";
+import { TemptationPopup } from "@/components/game/premium/TemptationPopup";
 import { getLevelData } from "@/game/engine";
 
 type Screen = "hub" | "dashboard" | "career" | "education" | "bank" | "investments" | "properties" | "shop" | "life" | "profile" | "achievements" | "settings";
@@ -95,6 +96,7 @@ export default function Game() {
         </div>
         <Tutorial />
         <MoneyParticles />
+        <TemptationPopup />
       </div>
     </SidebarProvider>
   );

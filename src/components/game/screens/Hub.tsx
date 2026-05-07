@@ -7,6 +7,7 @@ import { fmtShort, getLevelData } from "@/game/engine";
 import { LiveNumber } from "@/components/game/premium/LiveNumber";
 import { NewsTicker } from "@/components/game/premium/NewsTicker";
 import { PulseCard } from "@/components/game/premium/PulseCard";
+import { BehaviorPanel } from "@/components/game/premium/BehaviorPanel";
 import { spawnMoney } from "@/components/game/premium/MoneyParticles";
 import { activateBoost, claimDailyStreak, clickWork, collectIdle, passiveIncomePerHour, startIdleLoop, stopIdleLoop } from "@/game/systems/idle";
 import { sound } from "@/game/sound";
@@ -129,6 +130,8 @@ export function Hub({ onNavigate }: { onNavigate: (s: string) => void }) {
               <Mini label="Streak" value={`${s.streakDays ?? 0}d`} cls="text-warning" />
             </div>
           </Card>
+
+          <BehaviorPanel />
 
           <PulseCard onClick={() => onNavigate("investments")}>
             <div className="flex items-center gap-2 text-xs text-primary mb-1"><Zap className="size-3" /> OPORTUNIDADE</div>
