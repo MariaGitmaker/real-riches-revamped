@@ -17,6 +17,7 @@ import {
 import { BUSINESSES, CARDS, COURSES, FREELANCES, GOODS, INVEST_TYPES, JOBS, LIFE_ACTIONS, PROPERTIES } from "./data";
 import type { CardAccount, GameState, MarketHistory } from "./types";
 import { toast } from "sonner";
+import { sound } from "./sound";
 
 type Toast = ProcessResult["toasts"][number];
 
@@ -79,6 +80,9 @@ const showToasts = (toasts: Toast[]) => {
   toasts.forEach((t) => {
     const fn = t.type === "error" ? toast.error : t.type === "warning" ? toast.warning : t.type === "success" ? toast.success : toast.info;
     fn(t.msg);
+    if (t.type === "success") sound.success();
+    else if (t.type === "error") sound.error();
+    else sound.click();
   });
 };
 
