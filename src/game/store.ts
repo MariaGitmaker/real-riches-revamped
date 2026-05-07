@@ -121,6 +121,32 @@ export const useGame = create<StoreState>((set, get) => ({
     // Merge defaults para retrocompat com saves antigos
     const defaults = createState("", (data.state as any).avatar);
     const merged = { ...defaults, ...(data.state as unknown as GameState) } as GameState;
+    
+    // --- Sistema de Estagnação por Inatividade ---
+    const now = Date.now();
+    if (merged.lastLoginAt) {
+      const msOffline = now - merged.lastLoginAt;
+      const daysOffline = Math.floor(msOffline / (1000 * 60 * 60 * 24));
+      
+      if (daysOffline >= 7) {
+        const penalty = Math.min(30, (daysOffline - 6) * 2); // perde 2% a cada dia extra após 7, max 30%
+        merged.businesses.forEach(b => {
+          b.efficiency = Math.max(20, (b.efficiency ?? 70) - penalty);
+          b.satisfaction = Math.max(10, (b.satisfaction ?? 70) - penalty);
+        });
+        
+        merged.eventLog.unshift({
+          type: "warning",
+          text: `Você ficou ${daysOffline} dias offline. Seus negócios perderam ritmo e eficiência.`,
+          day: merged.day, month: merged.month
+        });
+        
+        setTimeout(() => toast.warning(`Você ficou ${daysOffline} dias inativo. Negócios sofreram leve estagnação.`), 1500);
+      }
+    }
+    merged.lastLoginAt = now;
+    // ---------------------------------------------
+    
     set({ state: merged, market: (data.market as unknown as MarketHistory) ?? {} });
     return true;
   },
@@ -130,9 +156,10 @@ export const useGame = create<StoreState>((set, get) => ({
     if (!userId || !state) return;
     if (saveTimer) clearTimeout(saveTimer);
     saveTimer = setTimeout(async () => {
+      const statePayload = { ...state, lastLoginAt: Date.now() };
       await supabase.from("game_saves").upsert({
         user_id: userId,
-        state: state as unknown as never,
+        state: statePayload as unknown as never,
         market: market as unknown as never,
         updated_at: new Date().toISOString(),
       });

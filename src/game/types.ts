@@ -132,6 +132,7 @@ export interface GameState {
   totalClicks?: number;
   idleAccumulated?: number;     // renda passiva acumulada não coletada
   lastIdleTickAt?: number;      // timestamp ms do último tick idle
+  lastLoginAt?: number;         // timestamp do último login (para calcular inatividade)
 
   // Economia / Rodada 2
   economyCycle?: "normal" | "boom" | "euforia" | "recessao" | "panico" | "inflacao";
