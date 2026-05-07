@@ -115,6 +115,18 @@ export interface GameState {
   // Misc
   freelancerRep: number;
   tutorialDone: boolean;
+
+  // Premium / Idle (Rodada 1) — todos opcionais para retrocompat
+  comboCount?: number;          // cliques recentes em sequência
+  comboMultiplier?: number;     // multiplicador atual do combo
+  lastWorkClickAt?: number;     // timestamp do último clique
+  streakDays?: number;          // dias consecutivos coletando bônus
+  lastStreakDay?: number;       // s.day do último claim
+  boostUntil?: number;          // timestamp ms de fim de boost
+  boostMultiplier?: number;     // multiplicador do boost
+  totalClicks?: number;
+  idleAccumulated?: number;     // renda passiva acumulada não coletada
+  lastIdleTickAt?: number;      // timestamp ms do último tick idle
 }
 
 export type MarketHistory = Record<string, number[]>;
