@@ -16,9 +16,11 @@ import { Profile } from "@/components/game/screens/Profile";
 import { Education } from "@/components/game/screens/Education";
 import { Life } from "@/components/game/screens/Life";
 import { Achievements } from "@/components/game/screens/Achievements";
+import { Settings as SettingsScreen } from "@/components/game/screens/Settings";
+import { Tutorial } from "@/components/game/Tutorial";
 import { getLevelData } from "@/game/engine";
 
-type Screen = "dashboard" | "career" | "education" | "bank" | "investments" | "properties" | "shop" | "life" | "profile" | "achievements";
+type Screen = "dashboard" | "career" | "education" | "bank" | "investments" | "properties" | "shop" | "life" | "profile" | "achievements" | "settings";
 
 const NAV: { id: Screen; label: string; icon: typeof Home }[] = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -31,6 +33,7 @@ const NAV: { id: Screen; label: string; icon: typeof Home }[] = [
   { id: "life", label: "Vida", icon: Utensils },
   { id: "profile", label: "Perfil", icon: User },
   { id: "achievements", label: "Conquistas", icon: Award },
+  { id: "settings", label: "Configurações", icon: Settings },
 ];
 
 export default function Game() {
@@ -82,8 +85,10 @@ export default function Game() {
             {screen === "life" && <Life />}
             {screen === "profile" && <Profile />}
             {screen === "achievements" && <Achievements />}
+            {screen === "settings" && <SettingsScreen />}
           </main>
         </div>
+        <Tutorial />
       </div>
     </SidebarProvider>
   );
