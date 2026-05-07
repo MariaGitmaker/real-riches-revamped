@@ -42,6 +42,11 @@ export interface OwnedBusiness {
   marketing: number;
   revenue: number;
   expenses: number;
+  // Rodada 2 — opcionais
+  efficiency?: number;       // 0-100
+  satisfaction?: number;     // 0-100 (clientes/funcionários)
+  valuation?: number;        // valor de mercado
+  tier?: 1 | 2 | 3 | 4 | 5;  // loja → rede → multinacional → conglomerado
 }
 
 export interface Loan {
