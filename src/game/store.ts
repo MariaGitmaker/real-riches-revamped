@@ -384,6 +384,8 @@ export const useGame = create<StoreState>((set, get) => ({
     const monthlyPayment = Math.ceil(total / months);
     s.money += amount; s.totalEarned += amount;
     s.loans.push({ amount, total, remaining: total, monthlyPayment, monthsLeft: months, interestRate: rate });
+    nudge(s, "impulsivity", 2);
+    nudge(s, "discipline", -2);
     return { toasts: [{ msg: `Empréstimo de ${fmt(amount)} aprovado.`, type: "success" }] };
   }),
 
