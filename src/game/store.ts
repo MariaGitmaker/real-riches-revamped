@@ -18,6 +18,7 @@ import { BUSINESSES, CARDS, COURSES, FREELANCES, GOODS, INVEST_TYPES, JOBS, LIFE
 import type { CardAccount, GameState, MarketHistory } from "./types";
 import { toast } from "sonner";
 import { sound } from "./sound";
+import { ensureBehavior, nudge } from "./systems/behavior";
 
 type Toast = ProcessResult["toasts"][number];
 
