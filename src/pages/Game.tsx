@@ -26,7 +26,7 @@ import { CycleBadge } from "@/components/game/premium/CycleBadge";
 import { TemptationPopup } from "@/components/game/premium/TemptationPopup";
 import { getLevelData } from "@/game/engine";
 
-type Screen = "hub" | "dashboard" | "career" | "education" | "bank" | "investments" | "properties" | "shop" | "life" | "profile" | "achievements" | "settings";
+type Screen = "hub" | "dashboard" | "career" | "education" | "bank" | "investments" | "properties" | "shop" | "luxury" | "life" | "social" | "profile" | "achievements" | "settings";
 
 const NAV: { id: Screen; label: string; icon: typeof Home }[] = [
   { id: "hub", label: "Comando", icon: Sparkles },
@@ -37,7 +37,9 @@ const NAV: { id: Screen; label: string; icon: typeof Home }[] = [
   { id: "investments", label: "Investir", icon: PieChart },
   { id: "properties", label: "Imóveis", icon: Building2 },
   { id: "shop", label: "Loja", icon: ShoppingBag },
+  { id: "luxury", label: "Luxo", icon: Gem },
   { id: "life", label: "Vida", icon: Utensils },
+  { id: "social", label: "Social", icon: Trophy },
   { id: "profile", label: "Perfil", icon: User },
   { id: "achievements", label: "Conquistas", icon: Award },
   { id: "settings", label: "Configurações", icon: Settings },
@@ -90,7 +92,9 @@ export default function Game() {
             {screen === "investments" && <Investments />}
             {screen === "properties" && <Properties />}
             {screen === "shop" && <Shop />}
+            {screen === "luxury" && <LuxuryShowroom />}
             {screen === "life" && <Life />}
+            {screen === "social" && <Social />}
             {screen === "profile" && <Profile />}
             {screen === "achievements" && <Achievements />}
             {screen === "settings" && <SettingsScreen />}
