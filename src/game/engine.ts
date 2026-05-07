@@ -4,6 +4,7 @@ import {
   JOBS, LEVELS, PROPERTIES,
 } from "./data";
 import type { CardAccount, GameState, MarketHistory } from "./types";
+import { tickCycle, cycleVariableBias, cycleVolMult, cycleBusinessMult } from "./systems/cycle";
 
 // =============== UTIL ===============
 export const fmt = (n: number) => {
@@ -225,6 +226,7 @@ export function processDay(s: GameState, mh: MarketHistory, r: ProcessResult) {
     }
   }
 
+  tickCycle(s);
   updateMarket(s, mh);
   if (Math.random() < 0.08) triggerEvent(s, r);
   s.day++;
@@ -247,15 +249,30 @@ export function processMonth(s: GameState, r: ProcessResult) {
   s.money -= expenses; s.totalSpent += expenses;
   addLog(s, "warning", `Despesas mensais: ${fmt(expenses)}`);
 
-  // Negócios
+  // Negócios — agora com ciclo, eficiência, satisfação, valuation
+  const cycleMult = cycleBusinessMult(s.economyCycle as any);
   s.businesses.forEach((b) => {
     const bd = BUSINESSES.find((x) => x.id === b.id);
     if (!bd) return;
-    const profit = b.revenue - b.expenses;
+    if (b.efficiency === undefined) b.efficiency = 70;
+    if (b.satisfaction === undefined) b.satisfaction = 70;
+    if (b.tier === undefined) b.tier = 1;
+    const effMult = 0.6 + (b.efficiency / 100) * 0.8;
+    const satMult = 0.7 + (b.satisfaction / 100) * 0.6;
+    const mktMult = 1 + (b.marketing - 1) * 0.05;
+    const grossRev = Math.floor(b.revenue * effMult * satMult * mktMult * cycleMult);
+    const empCost = b.employees * 800;
+    const totalExp = b.expenses + empCost;
+    const profit = grossRev - totalExp;
     s.money += profit;
     if (profit > 0) { s.totalEarned += profit; addLog(s, "money", `Lucro ${bd.name}: ${fmt(profit)}`); }
     else addLog(s, "warning", `Prejuízo ${bd.name}: ${fmt(Math.abs(profit))}`);
-    if (Math.random() < 0.05 && b.level < 5) { b.revenue = Math.floor(b.revenue * 0.9); addLog(s, "error", `${bd.name} sofreu queda nas vendas!`); }
+    // valuation = receita anual × múltiplo
+    b.valuation = Math.floor(grossRev * 12 * (1.5 + b.tier * 0.5));
+    // desgaste natural
+    b.efficiency = clamp(b.efficiency - 1, 20, 100);
+    b.satisfaction = clamp(b.satisfaction - (b.marketing < 2 ? 2 : 0.5), 10, 100);
+    if (Math.random() < 0.05 && b.level < 5) { b.revenue = Math.floor(b.revenue * 0.95); addLog(s, "error", `${bd.name} sofreu queda nas vendas!`); }
     if (Math.random() < 0.3 && b.marketing > 2) b.revenue = Math.floor(b.revenue * 1.03);
   });
 
@@ -343,13 +360,15 @@ export function processMonth(s: GameState, r: ProcessResult) {
 }
 
 export function updateMarket(s: GameState, mh: MarketHistory) {
+  const bias = cycleVariableBias(s.economyCycle as any);
+  const volMult = cycleVolMult(s.economyCycle as any);
   INVEST_TYPES.forEach((it) => {
     let h = mh[it.id];
     if (!h) { h = mh[it.id] = [100]; }
     const last = h[h.length - 1];
     if (it.type === "variable") {
-      const drift = it.ret / 30;
-      const change = drift + it.vol * (Math.random() + Math.random() + Math.random() - 1.5) * 1.2;
+      const drift = it.ret / 30 + bias;
+      const change = drift + it.vol * volMult * (Math.random() + Math.random() + Math.random() - 1.5) * 1.2;
       const newPrice = Math.max(1, last * (1 + change));
       h.push(newPrice);
       if (h.length > 90) h.shift();

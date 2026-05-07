@@ -20,6 +20,7 @@ import { Settings as SettingsScreen } from "@/components/game/screens/Settings";
 import { Tutorial } from "@/components/game/Tutorial";
 import { Hub } from "@/components/game/screens/Hub";
 import { MoneyParticles } from "@/components/game/premium/MoneyParticles";
+import { CycleBadge } from "@/components/game/premium/CycleBadge";
 import { getLevelData } from "@/game/engine";
 
 type Screen = "hub" | "dashboard" | "career" | "education" | "bank" | "investments" | "properties" | "shop" | "life" | "profile" | "achievements" | "settings";
@@ -166,7 +167,8 @@ function TopHud({ onAdvance }: { onAdvance: (d: number) => void }) {
         <span className="text-sm font-medium text-destructive number-mono">-{fmt(exp)}</span>
       </div>
       <div className="ml-auto flex items-center gap-1">
-        <span className="hidden sm:flex items-center gap-1 text-xs text-muted-foreground mr-2">
+        <CycleBadge />
+        <span className="hidden sm:flex items-center gap-1 text-xs text-muted-foreground mx-2">
           <Sparkles className="size-3" /> {String(s.day).padStart(2, "0")}/{String(s.month).padStart(2, "0")}/{s.year}
         </span>
         <Button size="sm" variant="outline" onClick={() => onAdvance(1)}><Zap className="size-3" />+1d</Button>

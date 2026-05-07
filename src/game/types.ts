@@ -42,6 +42,11 @@ export interface OwnedBusiness {
   marketing: number;
   revenue: number;
   expenses: number;
+  // Rodada 2 — opcionais
+  efficiency?: number;       // 0-100
+  satisfaction?: number;     // 0-100 (clientes/funcionários)
+  valuation?: number;        // valor de mercado
+  tier?: 1 | 2 | 3 | 4 | 5;  // loja → rede → multinacional → conglomerado
 }
 
 export interface Loan {
@@ -127,6 +132,10 @@ export interface GameState {
   totalClicks?: number;
   idleAccumulated?: number;     // renda passiva acumulada não coletada
   lastIdleTickAt?: number;      // timestamp ms do último tick idle
+
+  // Economia / Rodada 2
+  economyCycle?: "normal" | "boom" | "euforia" | "recessao" | "panico" | "inflacao";
+  economyPhaseDay?: number;     // dia em que a fase começou
 }
 
 export type MarketHistory = Record<string, number[]>;
