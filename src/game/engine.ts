@@ -228,6 +228,9 @@ export function processDay(s: GameState, mh: MarketHistory, r: ProcessResult) {
   }
 
   tickCycle(s);
+  tickGlobalEvent(s, mh);
+  const gEv = maybeTriggerGlobalEvent(s, mh);
+  if (gEv) r.toasts.push({ msg: gEv, type: "warning" });
   updateMarket(s, mh);
   if (Math.random() < 0.08) triggerEvent(s, r);
   s.day++;
