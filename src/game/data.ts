@@ -12,7 +12,11 @@ export const LEVELS = [
   { name: "Investidor", xp: 5000 },
   { name: "Magnata", xp: 8500 },
   { name: "Bilionário", xp: 14000 },
-  { name: "Lenda", xp: 25000 },
+  { name: "Trilionário", xp: 25000 },
+  { name: "Imperador Financeiro", xp: 45000 },
+  { name: "Oligarca Global", xp: 80000 },
+  { name: "Lenda", xp: 150000 },
+  { name: "Mito", xp: 300000 },
 ];
 
 export interface JobDef {
