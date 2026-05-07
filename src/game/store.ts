@@ -227,12 +227,16 @@ export const useGame = create<StoreState>((set, get) => ({
       return { toasts: [{ msg: "Valor inválido ou abaixo do mínimo.", type: "error" }] };
     }
     s.money -= amount; s.investments[id] = (s.investments[id] || 0) + amount;
+    ensureBehavior(s);
+    nudge(s, "discipline", 1);
+    if (it.type === "variable") nudge(s, "riskAppetite", 2);
     return { toasts: [{ msg: `Investido ${fmt(amount)} em ${it.name}`, type: "success" }] };
   }),
 
   withdraw: (id, amount) => get().mutate((s) => {
     if ((s.investments[id] || 0) < amount) return { toasts: [{ msg: "Saldo insuficiente.", type: "error" }] };
     s.investments[id] -= amount; s.money += amount;
+    nudge(s, "fearMissingOut", 1);
     return { toasts: [{ msg: `Resgatado ${fmt(amount)}`, type: "success" }] };
   }),
 
